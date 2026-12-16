@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكاة روبوت VEX VR - نظام القلم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 محاكي روبوت VEX VR مع نظام القلم</h1>
+    <p>تنبيه: الروبوت لن يرسم الخطوط على الأرض إلا إذا قمت ببرمجته لـ "إنزال القلم" أولاً!</p>
+
+    <div class="setup-zone">
+        <label>👤 اسم الطالب البطل: </label>
+        <input type="text" id="student_name" placeholder="اكتب اسمك هنا...">
+        <button onclick="saveStudentName()">تأكيد الاسم 🏁</button>
+        <button onclick="resetGame()" class="reset-btn">🔄 محاولة جديدة</button>
+    </div>
+
+    <div class="workspace">
+        <div class="blocks-palette">
+            <h3 style="color: #3498db; text-align:center; margin-top:0;">📋 لبنات VEX المتوفرة</h3>
+            <div class="block pen" draggable="true" data-action="pendown" data-val="0">🖊️ أنزل القلم (بدء الرسم)</div>
+            <div class="block pen" draggable="true" data-action="penup" data-val="0">🚫 ارفع القلم (إيقاف الرسم)</div>
+            <div class="block" draggable="true" data-action="forward" data-val="100">⬅️ تحرك للأمام [100 مم]</div>
+            <div class="block turn" draggable="true" data-action="turn" data-val="90">↩️ انعطف يميناً [90 درجة]</div>
+            <button class="hint-btn" style="width:100%; margin-top:30px;" onclick="showVexHint()">💡 طلب تلميح القلم</button>
+            <p id="hint-text" style="color: #e67e22; font-size: 14px; font-weight: bold; text-align: center;"></p>
+        </div>
+
+        <div class="blocks-target" id="drop-zone">
+            <h3 style="color: #9b59b6; text-align:center; margin-top:0;">🧩 منطقة الكود الخاص بك</h3>
+            <div class="placeholder-text" id="placeholder">اسحب اللبنات هنا بالترتيب المنطقي...<br><br>(ملاحظة: ابدأ بإنزال القلم أولاً!)</div>
+        </div>
+
+        <div class="playground-zone">
+            <h3 style="color: #27ae60; margin-top:0;">📟 بيئة العرض (Playground)</h3>
+            <canvas id="vexCanvas" width="360" height="360"></canvas>
+            <div id="status-display">الروبوت بانتظار تركيب الكود وتشغيله...</div>
+            <button onclick="compileAndRun()" style="background-color: #27ae60; color: white; width: 100%; margin-top: 10px; font-size: 18px;">▶️ تشغيل الكود (Run Code)</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
