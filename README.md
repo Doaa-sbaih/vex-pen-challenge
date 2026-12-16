@@ -6,7 +6,7 @@ I built it as a teaching aid after a year of studying and teaching VEX, to help 
 
 **[Play it here](https://Doaa-sbaih.github.io/vex-pen-challenge/)**
 
-![Screenshot](docs/screenshot.png)
+![Screenshot](docs/vex-pen-challeng.png)
 
 ## How it works
 
